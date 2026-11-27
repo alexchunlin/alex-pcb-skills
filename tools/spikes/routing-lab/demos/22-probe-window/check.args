@@ -1,0 +1,1 @@
+--drag-mm 108.7,110.64,110.8,109.54 --expect-change "#tile-win" --expect-change "#tile-nwin"

@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- 08 uncross: place parts by crossing count. Opens from file:// (classic scripts, globals). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 Uncross · routing lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/ax-tokens.css">
+<link rel="stylesheet" href="../../kit/lab.css">
+<style>
+  .lab-tiles { flex-wrap: nowrap; }
+  .lab-tiles .ax-tile { min-width: 0; flex: 0 1 auto; }
+  .lab-tiles .ax-sub { font-family: var(--ax-font-mono); font-size: 10px; color: var(--ax-muted); white-space: nowrap; }
+  .ux-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .lab-side .lab-controls label.ux-check { text-transform: none; align-items: center; }
+  .ux-note { font-family: var(--ax-font-mono); font-size: 11px; color: var(--ax-ink); min-height: 15px; }
+  .ux-toolbar { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; z-index: 4; }
+  .ux-toolbar .ax-btn { padding: 4px 10px; font-size: 11px; }
+  .ux-k { display: flex; align-items: center; gap: 6px; background: rgba(14,15,16,0.88); border: 1px solid var(--ax-border); padding: 2px 6px; font-family: var(--ax-font-mono); font-size: 10px; color: var(--ax-muted); }
+  .ux-k input { width: 90px; }
+  .ux-k span { color: var(--ax-ink); min-width: 22px; }
+  .ux-toolbar .ux-note:empty { display: none; }
+  .ux-toolbar .ux-note { background: rgba(14,15,16,0.88); border: 1px solid var(--ax-border); padding: 3px 6px; max-width: 420px; text-align: right; }
+  #ux-graph { width: 100%; height: 180px; display: block; background: #0d0e0f; border: 1px solid var(--ax-border); }
+  .ux-cap { font-size: 11px; color: var(--ax-muted); line-height: 1.35; }
+  .lab-side code { font-family: var(--ax-font-mono); font-size: 11px; }
+</style>
+</head>
+<body class="ax lab">
+<script src="../../kit/ax-fx.js"></script>
+<script src="../../kit/boards/qwiic.js"></script>
+<script src="../../kit/boards/esp32s3.js"></script>
+<script src="../../kit/boards/motor.js"></script>
+<script src="../../kit/lab.js"></script>
+<script src="uncross-model.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

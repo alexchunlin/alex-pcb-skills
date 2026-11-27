@@ -1,0 +1,1 @@
+--wait 2500 --drag-mm 115.5,109.5,115.5,108.1 --expect-change "#tile-area" --eval "JSON.stringify(LAB_PAGE.state.trace.map(p=>p.map(v=>+v.toFixed(2))))+\" rel \"+LAB_PAGE.state.main.rel.toExponential(1)+\" area \"+LAB_PAGE.state.m.area.toFixed(2)+\" offPlane \"+LAB_PAGE.state.offLen.toFixed(2)"

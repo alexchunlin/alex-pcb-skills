@@ -1,0 +1,13 @@
+esp32s3 checker on the shipped routing: 0 violations {} worst gap null
+connections 117 nets 60 particles 2068 shipped 1293.6 mm 45 vias crossings at start {"same":103,"all":103}
+ seed 1 illegal viol 228 {"seg-seg":81,"pad-seg":110,"seg-via":24,"pad-via":12,"via-via":1} cross 24 len 1055.3 vias 70 last topo change h 1.00
+ seed 2 illegal viol 255 {"seg-seg":91,"pad-seg":116,"seg-via":32,"via-via":1,"pad-via":15} cross 36 len 1071.6 vias 68 last topo change h 1.00
+ seed 3 illegal viol 223 {"seg-seg":81,"pad-seg":109,"seg-via":24,"pad-via":8,"via-via":1} cross 30 len 1065.3 vias 67 last topo change h 1.00
+ seed 4 illegal viol 246 {"seg-seg":89,"pad-seg":111,"seg-via":32,"pad-via":13,"via-via":1} cross 30 len 1069.7 vias 73 last topo change h 1.00
+ seed 5 illegal viol 245 {"seg-seg":81,"pad-seg":113,"seg-via":30,"via-via":3,"pad-via":18} cross 29 len 1070.0 vias 83 last topo change h 1.00
+ seed 6 illegal viol 226 {"seg-seg":83,"pad-seg":111,"seg-via":23,"pad-via":9} cross 34 len 1068.1 vias 73 last topo change h 1.00
+ seed 7 illegal viol 243 {"seg-seg":83,"pad-seg":113,"seg-via":31,"via-via":3,"pad-via":13} cross 33 len 1065.0 vias 68 last topo change h 1.00
+ seed 8 illegal viol 273 {"seg-seg":93,"pad-seg":118,"seg-via":37,"pad-via":25} cross 35 len 1080.3 vias 89 last topo change h 1.00
+ seed 9 illegal viol 262 {"seg-seg":95,"pad-seg":113,"seg-via":37,"pad-via":15,"via-via":2} cross 34 len 1071.9 vias 82 last topo change h 1.00
+ seed 10 illegal viol 229 {"seg-seg":80,"pad-seg":113,"seg-via":22,"pad-via":14} cross 28 len 1064.2 vias 73 last topo change h 1.00
+{"runs":10,"legal":0,"pct":0,"medLen":null,"medVias":null,"medViol":244,"medLenAll":1068.8977962970184,"medViasAll":73} time/run 20.13 s

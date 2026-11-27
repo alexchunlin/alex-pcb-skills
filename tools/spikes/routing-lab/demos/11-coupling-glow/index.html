@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 Coupling glow · routing lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/ax-tokens.css">
+<link rel="stylesheet" href="../../kit/lab.css">
+<style>
+  .c11-score { font-family: var(--ax-font-mono); font-size: 12px; line-height: 1.35; display: grid; grid-template-columns: auto auto auto auto; gap: 0 8px; }
+  .c11-score .h { color: var(--ax-muted); font-size: 10px; text-transform: uppercase; }
+  .c11-score .v { color: var(--ax-accent); }
+  .c11-vl { font-family: var(--ax-font-mono); font-size: 11px; display: flex; flex-direction: column; gap: 3px; }
+  .c11-vl .row { display: grid; grid-template-columns: 92px 1fr 58px; gap: 6px; align-items: center; }
+  .c11-vl .bar { position: relative; height: 9px; background: var(--ax-bg); border: 1px solid var(--ax-border); }
+  .c11-vl .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #2f62e8; }
+  .c11-vl .bar b { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--ax-ink); }
+  .c11-vl .val { text-align: right; color: var(--ax-accent); }
+  .c11-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .lab-side .lab-controls select, .lab-side .lab-controls input[type=number] { background: var(--ax-panel); color: var(--ax-ink); border: 1px solid var(--ax-border); border-radius: 0; font-family: var(--ax-font-mono); font-size: 12px; padding: 3px 5px; }
+  .lab-side .lab-controls input[type=number] { width: 64px; }
+  body.ax.lab { grid-template-columns: minmax(0, 1fr); }
+  .lab-tiles { flex-wrap: nowrap; gap: 6px; min-width: 0; overflow: hidden; }
+  .c11-sub { font-family: var(--ax-font-mono); font-size: 10px; color: var(--ax-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 13px; line-height: 13px; }
+  .lab-tiles .ax-value { overflow: hidden; }
+  .lab-tiles .ax-tile { min-width: 0; flex: 1 1 0; padding: 6px 10px; overflow: hidden; }
+  .lab-tiles .ax-tile:last-child { flex: 2.2 1 0; }
+  .lab-tiles .ax-label { overflow: hidden; text-overflow: ellipsis; }
+  #c11-spread.on { border-color: var(--ax-accent); color: var(--ax-accent); }
+  .lab-tiles .ax-value { font-size: 20px; white-space: nowrap; }
+  .lab-tiles .ax-label { white-space: nowrap; }
+  .c11-score { font-size: 11px; line-height: 1.25; }
+  .c11-check { font-family: var(--ax-font-mono); font-size: 11px; }
+</style>
+</head>
+<body class="ax lab">
+<script src="../../kit/ax-fx.js"></script>
+<script src="../../kit/boards/qwiic.js"></script>
+<script src="../../kit/boards/esp32s3.js"></script>
+<script src="../../kit/boards/motor.js"></script>
+<script src="../../kit/lab.js"></script>
+<script src="coupling.js"></script>
+<script src="edit.js"></script>
+<script src="spread.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+--drag-fp R1:0,-1 --expect-change "#tile-total"

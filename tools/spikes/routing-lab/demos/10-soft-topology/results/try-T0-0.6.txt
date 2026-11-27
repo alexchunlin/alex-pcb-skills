@@ -1,0 +1,1 @@
+{"runs":20,"legal":2,"pct":10,"medLen":101.76418608587714,"medVias":16.5,"medViol":7.5,"medLenAll":102.81282895995946,"medViasAll":16} time/run 2.61 s

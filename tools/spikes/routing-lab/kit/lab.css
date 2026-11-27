@@ -1,0 +1,32 @@
+/* routing-lab page shell. ax-tokens.css (alex-style tokens) must be linked first. */
+html, body { height: 100%; margin: 0; }
+body.ax.lab { display: grid; grid-template-rows: auto auto 1fr; height: 100vh; overflow: hidden; }
+.lab-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--ax-rule); }
+.lab-head h1 { margin: 0; font-size: 18px; }
+.lab-head .lab-meta { color: var(--ax-muted); font-family: var(--ax-font-mono); font-size: 11px; }
+.lab-head .lab-ctrl { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lab-head select { background: var(--ax-panel); color: var(--ax-ink); border: 1px solid var(--ax-border); border-radius: 0;
+  font-family: var(--ax-font-mono); font-size: 12px; padding: 5px 6px; }
+.lab-tiles { display: flex; gap: 8px; padding: 8px 16px; flex-wrap: wrap; }
+.lab-tiles .ax-tile { min-width: 130px; padding: 8px 12px; }
+.lab-tiles .ax-value { font-size: 22px; }
+.lab-main { display: grid; grid-template-columns: 1fr 340px; gap: 8px; padding: 0 16px 12px; min-height: 0; }
+.lab-stage { position: relative; min-height: 0; border: 1px solid var(--ax-border); background: #0d0e0f; }
+.lab-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.lab-fps { position: absolute; right: 8px; bottom: 6px; font-family: var(--ax-font-mono); font-size: 10px; color: var(--ax-muted);
+  pointer-events: none; }
+.lab-hint { position: absolute; left: 8px; bottom: 6px; font-family: var(--ax-font-mono); font-size: 10px; color: var(--ax-muted);
+  pointer-events: none; }
+.lab-tip { position: absolute; pointer-events: none; background: var(--ax-panel); border: 1px solid var(--ax-border-strong);
+  color: var(--ax-ink); font-family: var(--ax-font-mono); font-size: 11px; padding: 4px 6px; display: none; white-space: nowrap; z-index: 5; }
+.lab-side { overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.lab-side .ax-panel { padding: 10px 12px; }
+.lab-side h2 { margin: 0 0 4px; font-size: 12px; }
+.lab-side p, .lab-side li { font-size: 13px; line-height: 1.4; margin: 0; }
+.lab-side ol, .lab-side ul { margin: 0; padding-left: 18px; }
+.lab-side .lab-controls { display: flex; flex-direction: column; gap: 8px; }
+.lab-side .lab-controls label { display: flex; justify-content: space-between; gap: 8px; font-family: var(--ax-font-mono);
+  font-size: 11px; color: var(--ax-muted); text-transform: uppercase; }
+.lab-side .lab-controls input[type=range] { width: 100%; }
+@media (max-width: 900px) { .lab-main { grid-template-columns: 1fr; } body.ax.lab { overflow: auto; height: auto; }
+  .lab-stage { height: 70vh; } }

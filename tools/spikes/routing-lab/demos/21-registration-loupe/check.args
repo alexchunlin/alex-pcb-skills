@@ -1,0 +1,1 @@
+--drag-mm 137.5,116.8,137.465,116.96 --expect-change "#tile-drill" --expect-change "#tile-verdict"

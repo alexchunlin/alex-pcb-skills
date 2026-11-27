@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 Scratch isolation · routing lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/ax-tokens.css">
+<link rel="stylesheet" href="../../kit/lab.css">
+<style>
+  /* shortcut hint: opaque backing and readable size over the canvas (kit default is 10px muted, no backing) */
+  .lab-hint { font-size: 12px; color: var(--ax-ink); background: var(--ax-panel); border: 1px solid var(--ax-border); padding: 3px 8px; bottom: 8px; z-index: 2; }
+  .si-modes { display: flex; gap: 6px; }
+  .si-modes .ax-btn { flex: 1; }
+  .si-modes .ax-btn.on { border-color: var(--ax-accent); color: var(--ax-accent); }
+  .si-row { display: flex; gap: 6px; }
+  .si-row .ax-btn { flex: 1; }
+  .lab-side .lab-controls select { background: var(--ax-panel); color: var(--ax-ink); border: 1px solid var(--ax-border); border-radius: 0; font-family: var(--ax-font-mono); }
+  .si-runs { width: 100%; border-collapse: collapse; font-family: var(--ax-font-mono); font-size: 11px; margin-top: 6px; }
+  .si-runs th { text-transform: uppercase; font-weight: 500; color: var(--ax-muted); text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--ax-grid); }
+  .si-runs td { padding: 3px 4px; border-bottom: 1px solid var(--ax-grid); }
+  .si-keys { font-family: var(--ax-font-mono); font-size: 11px; color: var(--ax-muted); line-height: 1.6; }
+</style>
+</head>
+<body class="ax lab">
+<script src="../../kit/ax-fx.js"></script>
+<script src="../../kit/boards/qwiic.js"></script>
+<script src="../../kit/lab.js"></script>
+<script src="coupon.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+--drag-mm 117.7,103.95,116.993,104.657 --expect-change "#tile-vnoise"

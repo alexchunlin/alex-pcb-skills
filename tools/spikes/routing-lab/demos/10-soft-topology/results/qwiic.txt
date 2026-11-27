@@ -1,0 +1,23 @@
+qwiic checker on the shipped routing: 0 violations {} worst gap null
+connections 13 nets 7 particles 279 shipped 114.4 mm 8 vias crossings at start {"same":5,"all":5}
+ seed 1 illegal viol 10 {"pad-seg":5,"seg-seg":3,"seg-via":2} cross 0 len 102.6 vias 9 last topo change h 0.99
+ seed 2 illegal viol 4 {"seg-via":2,"via-via":2} cross 1 len 102.9 vias 12 last topo change h 1.00
+ seed 3 illegal viol 8 {"seg-seg":3,"seg-via":4,"via-via":1} cross 0 len 101.1 vias 15 last topo change h 1.00
+ seed 4 illegal viol 12 {"seg-via":5,"seg-seg":3,"pad-seg":3,"via-via":1} cross 0 len 105.4 vias 15 last topo change h 1.00
+ seed 5 illegal viol 6 {"pad-seg":1,"seg-via":2,"via-via":2,"seg-seg":1} cross 1 len 102.8 vias 15 last topo change h 1.00
+ seed 6 illegal viol 6 {"pad-seg":4,"pad-via":2} cross 0 len 101.2 vias 13 last topo change h 1.00
+ seed 7 illegal viol 17 {"seg-via":8,"seg-seg":4,"pad-seg":1,"via-via":2,"pad-via":2} cross 0 len 101.5 vias 15 last topo change h 1.00
+ seed 8 illegal viol 4 {"pad-seg":2,"seg-via":1,"via-via":1} cross 0 len 101.9 vias 12 last topo change h 1.00
+ seed 9 illegal viol 9 {"pad-seg":5,"seg-seg":1,"seg-via":2,"via-via":1} cross 0 len 102.8 vias 14 last topo change h 1.00
+ seed 10 illegal viol 9 {"pad-seg":2,"seg-via":4,"pad-via":2,"via-via":1} cross 0 len 99.4 vias 10 last topo change h 0.34
+ seed 11 illegal viol 4 {"seg-via":2,"via-via":2} cross 1 len 102.2 vias 15 last topo change h 1.00
+ seed 12 illegal viol 3 {"pad-seg":3} cross 0 len 102.1 vias 12 last topo change h 1.00
+ seed 13 illegal viol 2 {"pad-seg":2} cross 0 len 101.9 vias 12 last topo change h 1.00
+ seed 14 illegal viol 9 {"pad-seg":3,"seg-seg":3,"seg-via":3} cross 0 len 104.8 vias 16 last topo change h 1.00
+ seed 15 illegal viol 9 {"seg-seg":2,"seg-via":5,"pad-via":2} cross 0 len 101.1 vias 13 last topo change h 0.44
+ seed 16 illegal viol 15 {"seg-seg":4,"seg-via":8,"pad-seg":1,"via-via":2} cross 0 len 100.3 vias 14 last topo change h 0.41
+ seed 17 illegal viol 3 {"seg-via":2,"via-via":1} cross 0 len 102.0 vias 10 last topo change h 1.00
+ seed 18 LEGAL viol 0 {} cross 0 len 100.3 vias 10 last topo change h 1.00
+ seed 19 LEGAL viol 0 {} cross 0 len 101.9 vias 13 last topo change h 0.15
+ seed 20 illegal viol 9 {"pad-seg":3,"seg-via":3,"pad-via":2,"seg-seg":1} cross 1 len 102.9 vias 11 last topo change h 1.00
+{"runs":20,"legal":2,"pct":10,"medLen":101.09047424769642,"medVias":11.5,"medViol":8.5,"medLenAll":101.99273352822262,"medViasAll":13} time/run 2.02 s

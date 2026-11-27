@@ -1,0 +1,2 @@
+--wait 25000 --drag-fp L1:-40,-30 --expect-change "#tile-unmet, #tile-state"
+--eval 'new Promise(function(res){var pg=LAB_PAGE,W=pg.state.W,m=PC.measure(W),P=W.parts[pg.board.fpByRef.L1],ok=m.clr>=W.floor&&m.court<=0.005;if(!ok)console.error("clearance assertion failed");var out={drag:{ok:ok,clr:+m.clr.toFixed(4),floor:+W.floor.toFixed(4),court:+m.court.toFixed(4),stateBefore:pg.state.dragState,rolled:W.rolled,L1moved:+Math.hypot(P.x-P.x0,P.y-P.y0).toFixed(2)}};res(JSON.stringify(out))})'

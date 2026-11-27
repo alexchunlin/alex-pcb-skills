@@ -1,0 +1,1 @@
+--drag-fp C1:-1.5,1.5 --expect-change "#tile-len, #tile-classes, #tile-margin, #tile-rank, #tile-cross" --wait 2500

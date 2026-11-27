@@ -1,0 +1,1 @@
+--drag-mm 108.5,110.6,111.5,107.5 --expect-change "#tile-nudges" --eval "JSON.stringify([SOFT_DEMO.annealNow(), SOFT_DEMO.batchNow(20)])"

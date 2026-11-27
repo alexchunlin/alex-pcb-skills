@@ -1,0 +1,1 @@
+--drag-mm 120,114.9,120,119.5 --expect-change "#tile-bridge" --eval "JSON.stringify({status:LAB_PAGE.state.status,wanted:LAB_PAGE.state.r.wanted,shorts:LAB_PAGE.state.r.shorts,wlen:LAB_PAGE.get('wlen'),bridge:LAB_PAGE.get('bridge'),strokes:LAB_PAGE.state.c.strokes})"

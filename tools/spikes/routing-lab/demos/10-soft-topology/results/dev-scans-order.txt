@@ -1,0 +1,16 @@
+scans:
+a_kv3.txt
+b_kv3_pb05.txt
+c_kv3_pb1.txt
+d_kv3_pb05_mz03.txt
+e_kv3_mz03.txt
+f_kv3_pb1_mz03_T05.txt
+
+scans2:
+a_kv3.txt
+d_kv3_pb05_mz03.txt
+g_kv3_pb1_T1.txt
+h_kv3_T1.txt
+i_kv3_pb05_mz03_dur30.txt
+j_kv3_pb1_mz01.txt
+k_kv6_pb05_mz03_bin4.txt

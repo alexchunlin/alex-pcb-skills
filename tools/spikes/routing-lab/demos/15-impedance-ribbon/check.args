@@ -1,0 +1,1 @@
+--drag-mm 118.85,111.9,118.43,111.48 --expect-change "#tile-refl" --eval "JSON.stringify({net:C15.page.board.nets[C15.page.state.chain.net].name, refl:C15.page.state.refl.toFixed(2), gap:C15.page.get('gap'), mat:C15.page.state.matTxt, canvasRects:C15.rectLog})"

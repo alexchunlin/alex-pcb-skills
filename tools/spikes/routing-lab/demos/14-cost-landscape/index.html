@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- routing-lab demo 14: cost landscape -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 Cost landscape · routing lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/ax-tokens.css">
+<link rel="stylesheet" href="../../kit/lab.css">
+<style>
+  /* demo 14: all readouts in one row at 1400 px, fixed widths so changing text never re-wraps the row or resizes the canvas */
+  .lab-tiles { flex-wrap: nowrap; gap: 6px; overflow: hidden; }
+  .lab-tiles .ax-tile { box-sizing: border-box; min-width: 0; flex: 0 0 auto; padding: 7px 10px; overflow: hidden; }
+  .lab-tiles .ax-value { font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lab-tiles .ax-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lab-tiles .ax-tile:nth-child(1) { width: 122px; }  /* route cost */
+  .lab-tiles .ax-tile:nth-child(2) { width: 330px; }  /* cost split */
+  .lab-tiles .ax-tile:nth-child(3) { width: 112px; }  /* optimum */
+  .lab-tiles .ax-tile:nth-child(4) { width: 92px; }   /* excess */
+  .lab-tiles .ax-tile:nth-child(5) { width: 90px; }   /* length */
+  .lab-tiles .ax-tile:nth-child(6) { width: 150px; }  /* min gap */
+  .lab-tiles .ax-tile:nth-child(7) { width: 122px; }  /* crossings */
+  .lab-tiles .ax-tile:nth-child(8) { width: 180px; }  /* blind -> field */
+  .lab-tiles .ax-tile:nth-child(9) { width: 92px; }  /* relax */
+  .lab-tiles #tile-terms { font-size: 15px; }
+  .lab-hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 80px); }
+</style>
+</head>
+<body class="ax lab">
+<script src="../../kit/ax-fx.js"></script>
+<script src="../../kit/boards/qwiic.js"></script>
+<script src="../../kit/boards/esp32s3.js"></script>
+<script src="../../kit/boards/motor.js"></script>
+<script src="../../kit/lab.js"></script>
+<script src="field.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Routing lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Self-contained fallback so the page looks right without kit/lab.css. Same --ax-* names and values as web/tokens.css. */
+:root{--ax-font:'Roboto',system-ui,sans-serif;--ax-font-title:'Roboto Condensed','Roboto',sans-serif;--ax-font-mono:'Roboto Mono',ui-monospace,Menlo,monospace;
+--ax-bg:#0e0f10;--ax-panel:#141516;--ax-border:#2a2c2f;--ax-border-strong:#3a3c3f;--ax-rule:#222426;--ax-ink:#e4e1d8;--ax-muted:#8a877e;
+--ax-accent:#e2683c;--ax-accent-rgb:226,104,60;--ax-on-accent:#0e0f10;--ax-glow:0 0 14px rgba(226,104,60,.28);
+--ax-good:#4fbf5a;--ax-warning:#e6c229;--ax-critical:#ff5a4a;--ax-off:#5a5c5e;--ax-gap:8px}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;background:var(--ax-bg);color:var(--ax-ink);font:400 14px/1.45 var(--ax-font);font-variant-numeric:tabular-nums}
+body{padding:20px 24px 48px}
+.lab-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--ax-rule);padding-bottom:14px;margin-bottom:var(--ax-gap)}
+.lab-title{margin:0;font:700 26px var(--ax-font-title);text-transform:uppercase;letter-spacing:.08em}
+.lab-title::before{content:"\25A0\00a0";color:var(--ax-accent);font-weight:400}
+.lab-meta{margin-top:4px;color:var(--ax-muted);font:400 12px var(--ax-font-mono)}
+.lab-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ax-btn,.lab-btn{position:relative;display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--ax-font-mono);text-transform:uppercase;letter-spacing:.1em;padding:9px 13px;border:1px solid var(--ax-border-strong);background:var(--ax-panel);color:var(--ax-ink);cursor:pointer;transition:border-color .15s,transform .08s;text-decoration:none}
+.ax-btn:hover,.lab-btn:hover{border-color:var(--ax-accent)}
+.ax-btn:active,.lab-btn:active{transform:translateY(1px)}
+.ax-btn:focus-visible,.lab-btn:focus-visible,textarea:focus-visible{outline:2px solid var(--ax-accent);outline-offset:2px}
+.ax-btn.primary{background:var(--ax-accent);color:var(--ax-on-accent);border-color:var(--ax-accent)}
+.lab-btn[aria-pressed=true]{border-color:var(--ax-accent);color:var(--ax-accent)}
+.lab-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--ax-gap);margin:var(--ax-gap) 0}
+.lab-tile,.lab-card{position:relative;background:var(--ax-panel);border:1px solid var(--ax-border)}
+.lab-tile::before,.lab-card::before{content:"";position:absolute;top:-1px;left:-1px;width:8px;height:8px;border-top:2px solid var(--ax-accent);border-left:2px solid var(--ax-accent)}
+.lab-tile{padding:14px 16px}
+.lab-label{font:500 10px var(--ax-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ax-muted)}
+.lab-val{font:500 32px/1 var(--ax-font-mono);margin-top:6px;color:var(--ax-accent);text-shadow:var(--ax-glow)}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--ax-gap)}
+.lab-card{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.lab-top{display:flex;gap:14px;align-items:baseline}
+.lab-num{font:500 40px/1 var(--ax-font-mono);color:var(--ax-ink)}
+.lab-name{font:700 18px var(--ax-font-title);text-transform:uppercase;letter-spacing:.08em}
+.lab-stream{font:500 10px var(--ax-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ax-muted);margin-top:2px}
+.lab-st{margin-left:auto;font:500 10px var(--ax-font-mono);letter-spacing:.1em;text-transform:uppercase}
+.lab-idea{margin:0}
+.lab-ass{margin:2px 0 0;color:var(--ax-ink)}
+.lab-shot{border:1px solid var(--ax-border);background:var(--ax-bg);min-height:120px;display:flex;align-items:center;justify-content:center}
+.lab-shot img{display:block;width:100%;height:auto}
+.lab-none{color:var(--ax-muted);font-size:13px;padding:16px;text-align:center}
+.lab-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lab-v{font:500 12px/1 var(--ax-font-mono);text-transform:uppercase;letter-spacing:.08em;padding:8px 11px;border:1px solid var(--ax-border-strong);background:var(--ax-panel);color:var(--ax-ink);cursor:pointer}
+.lab-v:hover{border-color:var(--ax-accent)}
+.lab-v:focus-visible{outline:2px solid var(--ax-accent);outline-offset:2px}
+.lab-v i{font-style:normal;margin-right:6px}
+.lab-v.keep i{color:var(--ax-good)}.lab-v.maybe i{color:var(--ax-warning)}.lab-v.drop i{color:var(--ax-critical)}
+.lab-v[aria-pressed=true].keep{border-color:var(--ax-good)}.lab-v[aria-pressed=true].maybe{border-color:var(--ax-warning)}.lab-v[aria-pressed=true].drop{border-color:var(--ax-critical)}
+.lab-v[aria-pressed=true]{background:#1b1c1e}
+textarea{width:100%;min-height:64px;resize:vertical;background:var(--ax-bg);color:var(--ax-ink);border:1px solid var(--ax-border-strong);padding:8px;font:400 13px var(--ax-font)}
+.lab-empty{color:var(--ax-muted);padding:24px 0}
+.lab-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
+.lab-modal.open{display:flex}
+.lab-box{position:relative;background:var(--ax-panel);border:1px solid var(--ax-border-strong);width:min(760px,100%);padding:18px;display:flex;flex-direction:column;gap:10px}
+.lab-box::before{content:"";position:absolute;top:-1px;left:-1px;width:8px;height:8px;border-top:2px solid var(--ax-accent);border-left:2px solid var(--ax-accent)}
+.lab-box textarea{min-height:320px;font:400 12px/1.5 var(--ax-font-mono)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="kit/lab.css">
+</head>
+<body class="ax">
+<header class="lab-head">
+  <div>
+    <h1 class="lab-title">Routing lab</h1>
+    <div class="lab-meta" id="meta">run_d724067275f9 &middot; 0 demos</div>
+  </div>
+  <div class="lab-ctl" id="ctl">
+    <span id="filters" class="lab-row"></span>
+    <button class="ax-btn primary" id="export" data-fx="sparks">Export my notes</button>
+  </div>
+</header>
+<section class="lab-tiles" id="tiles"></section>
+<main>
+  <div class="lab-empty" id="empty" hidden>No demos yet. Streams are building.</div>
+  <div class="lab-grid" id="grid"></div>
+</main>
+<div class="lab-modal" id="modal" role="dialog" aria-modal="true" aria-label="Export notes">
+  <div class="lab-box">
+    <div class="lab-label">Markdown export</div>
+    <textarea id="md" readonly></textarea>
+    <div class="lab-row">
+      <button class="ax-btn primary" id="copy">Copy</button>
+      <button class="ax-btn" id="dl">Download routing-lab-notes.md</button>
+      <button class="ax-btn" id="close" style="margin-left:auto">Close</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = "routingLab.notes.v1";
+  var VERDICTS = [["keep", "Keep"], ["maybe", "Maybe"], ["drop", "Drop"]];
+  var items = [], filter = "all", store = {};
+  var $ = function (id) { return document.getElementById(id); };
+
+  function load() { try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function rec(slug) { return store[slug] || { verdict: "", notes: "", t: 0 }; }
+  function put(slug, patch) {
+    var r = rec(slug); for (var k in patch) r[k] = patch[k];
+    r.t = Date.now(); store[slug] = r; save(); tiles();
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function setVal(id, v) {
+    var n = $(id); if (!n) return;
+    if (window.axSet) { try { window.axSet(n, v, { digits: 0 }); return; } catch (e) {} }
+    n.textContent = v;
+  }
+  function tiles() {
+    var c = { keep: 0, maybe: 0, drop: 0 };
+    items.forEach(function (d) { var v = rec(d.slug).verdict; if (c[v] != null) c[v]++; });
+    var un = items.length - c.keep - c.maybe - c.drop;
+    setVal("t-demos", items.length); setVal("t-keep", c.keep); setVal("t-maybe", c.maybe);
+    setVal("t-drop", c.drop); setVal("t-un", un);
+  }
+  function buildTiles() {
+    var t = $("tiles"); t.textContent = "";
+    [["Demos", "t-demos"], ["Keep", "t-keep"], ["Maybe", "t-maybe"], ["Drop", "t-drop"], ["Unrated", "t-un"]].forEach(function (p) {
+      var d = el("div", "lab-tile ax-tile"); d.appendChild(el("div", "lab-label ax-label", p[0]));
+      var v = el("div", "lab-val ax-value", "0"); v.id = p[1]; d.appendChild(v); t.appendChild(d);
+    });
+  }
+
+  function card(d) {
+    var r = rec(d.slug);
+    var c = el("article", "lab-card ax-panel"); c.setAttribute("data-slug", d.slug);
+    var top = el("div", "lab-top");
+    top.appendChild(el("div", "lab-num", d.num));
+    var nm = el("div"); nm.appendChild(el("div", "lab-name", d.title)); nm.appendChild(el("div", "lab-stream", d.stream));
+    top.appendChild(nm);
+    if (d.status && d.status !== "ready") {
+      var st = el("div", "lab-st"), col = d.status === "broken" ? "critical" : "warning";
+      st.style.color = "var(--ax-" + col + ")"; st.textContent = "■ " + d.status; top.appendChild(st);
+    }
+    c.appendChild(top);
+    c.appendChild(el("p", "lab-idea", d.idea || ""));
+    var a = el("div"); a.appendChild(el("div", "lab-label", "Assumption under test"));
+    a.appendChild(el("p", "lab-ass", d.assumption || "")); c.appendChild(a);
+    var shot = el("div", "lab-shot"), img = new Image();
+    img.alt = d.title + " screenshot";
+    img.onerror = function () { shot.textContent = ""; shot.appendChild(el("div", "lab-none", "No screenshot yet. Run kit/check.sh.")); };
+    var src = d.shot || ("shots/" + d.num + "-" + d.slug + ".png");
+    // shots/index.js (written by kit/check-all.sh and kit/shots-index.sh) lists the shots that exist; skip the
+    // request for a missing one so the page logs no file-not-found errors
+    if (Array.isArray(window.LAB_SHOTS) && window.LAB_SHOTS.indexOf(src.split("/").pop()) < 0) img.onerror();
+    else { img.src = src; shot.appendChild(img); }
+    c.appendChild(shot);
+    var row = el("div", "lab-row");
+    var open = el("a", "ax-btn", "Open"); open.href = d.path; open.target = "_blank"; open.rel = "noopener"; row.appendChild(open);
+    var group = el("span", "lab-row"); var btns = [];
+    VERDICTS.forEach(function (v) {
+      var b = el("button", "lab-v " + v[0]); b.type = "button";
+      var sq = el("i", "", "■"); b.appendChild(sq); b.appendChild(document.createTextNode(v[1]));
+      b.setAttribute("aria-pressed", String(r.verdict === v[0]));
+      b.onclick = function () {
+        var nv = rec(d.slug).verdict === v[0] ? "" : v[0];
+        put(d.slug, { verdict: nv });
+        btns.forEach(function (x) { x.b.setAttribute("aria-pressed", String(x.k === nv)); });
+      };
+      btns.push({ b: b, k: v[0] }); group.appendChild(b);
+    });
+    row.appendChild(group); c.appendChild(row);
+    var ta = el("textarea"); ta.placeholder = "Notes"; ta.value = r.notes || ""; ta.setAttribute("aria-label", "Notes for " + d.title);
+    ta.oninput = function () { put(d.slug, { notes: ta.value }); };
+    c.appendChild(ta);
+    return c;
+  }
+
+  function render() {
+    var g = $("grid"); g.textContent = "";
+    $("empty").hidden = items.length > 0;
+    items.forEach(function (d) { if (filter === "all" || d.stream === filter) g.appendChild(card(d)); });
+    tiles();
+  }
+  function buildFilters() {
+    var f = $("filters"); f.textContent = "";
+    var streams = []; items.forEach(function (d) { if (streams.indexOf(d.stream) < 0) streams.push(d.stream); });
+    if (streams.length < 1) return;
+    ["all"].concat(streams).forEach(function (s) {
+      var b = el("button", "lab-btn", s === "all" ? "All" : s); b.type = "button";
+      b.setAttribute("aria-pressed", String(s === filter));
+      b.onclick = function () { filter = s; buildFilters(); render(); };
+      f.appendChild(b);
+    });
+  }
+
+  function markdown() {
+    var out = ["# Routing lab verdicts", ""];
+    items.forEach(function (d) {
+      var r = rec(d.slug);
+      out.push("## " + d.num + " " + d.title + " (" + d.stream + ")");
+      out.push("- Verdict: " + (r.verdict || "unrated"));
+      out.push("- Notes: " + (r.notes || "").replace(/\r?\n/g, "\n  "));
+      out.push("");
+    });
+    return out.join("\n");
+  }
+  function openModal() { $("md").value = markdown(); $("modal").classList.add("open"); $("md").focus(); $("md").select(); }
+  function closeModal() { $("modal").classList.remove("open"); }
+  function copy() {
+    var ta = $("md"), done = function () { $("copy").textContent = "Copied"; setTimeout(function () { $("copy").textContent = "Copy"; }, 1200); };
+    var fb = function () { ta.focus(); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, fb); else fb();
+  }
+  function download() {
+    var url = URL.createObjectURL(new Blob([$("md").value], { type: "text/markdown" }));
+    var a = document.createElement("a"); a.href = url; a.download = "routing-lab-notes.md";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function start() {
+    var m = (window.LAB_MANIFEST || []).filter(function (d) { return d && d.slug && d.num; });
+    m.sort(function (x, y) { return String(x.num).localeCompare(String(y.num), undefined, { numeric: true }); });
+    items = m; load(); buildTiles();
+    $("meta").textContent = "run_d724067275f9 · " + items.length + " demo" + (items.length === 1 ? "" : "s");
+    buildFilters(); render();
+    $("export").onclick = openModal; $("close").onclick = closeModal;
+    $("copy").onclick = copy; $("dl").onclick = download;
+    $("modal").onclick = function (e) { if (e.target === this) closeModal(); };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+  }
+
+  var srcs = ["manifest/a.js", "manifest/b.js", "manifest/c.js", "manifest/d.js", "manifest/e.js", "kit/ax-fx.js", "shots/index.js"], left = srcs.length;
+  function settle() { if (--left === 0) start(); }
+  srcs.forEach(function (s) {
+    var e = document.createElement("script"); e.src = s; e.onload = settle; e.onerror = settle; document.head.appendChild(e);
+  });
+})();
+</script>
+</body>
+</html>

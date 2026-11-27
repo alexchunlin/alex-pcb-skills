@@ -1,0 +1,2 @@
+--drag-mm 101.3,117.15,105.05,110.65 --wait 2500 --expect-change "#tile-excess"
+--eval "(()=>{const r=LAB_PAGE.canvas.getBoundingClientRect();return JSON.stringify({net:LAB_PAGE.board.nets[LAB_PAGE.state.F.net].name, ex:LAB_PAGE.get('excess'), gap:LAB_PAGE.get('gap'), rectSame: window.CL14_RECT0===[r.left,r.top,r.width,r.height].join(',')})})()"

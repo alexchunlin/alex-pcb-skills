@@ -1,0 +1,1 @@
+--wait 3000 --drag-mm 116.6,134.75,118.4,134.0 --expect-change "#tile-rise" --eval "(LAB_PAGE.mouse=null,LAB_PAGE.tip(null),1)"

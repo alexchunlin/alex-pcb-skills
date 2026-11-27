@@ -1,0 +1,1 @@
+--wait 4000 --drag-mm 124.5,114,129,114 --expect-change "#tile-area,#tile-neck"
